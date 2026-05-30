@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TQM Exam Tutor — ISO 9001:2015</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="logo">
+          <i class="ti ti-certificate" aria-hidden="true"></i>
+          <span>TQM Exam Tutor</span>
+        </div>
+        <p class="tagline">ISO 9001:2015 · Audit Skills · Exam Readiness</p>
+      </div>
+    </header>
+
+    <nav class="main-nav" role="navigation" aria-label="Main navigation">
+      <button class="nav-btn active" onclick="showPanel('home')" data-panel="home">
+        <i class="ti ti-home" aria-hidden="true"></i> Home
+      </button>
+      <button class="nav-btn" onclick="showPanel('audit')" data-panel="audit">
+        <i class="ti ti-clipboard-check" aria-hidden="true"></i> Audit Drills
+      </button>
+      <button class="nav-btn" onclick="showPanel('quiz')" data-panel="quiz">
+        <i class="ti ti-question-mark" aria-hidden="true"></i> Quiz Me
+      </button>
+      <button class="nav-btn" onclick="showPanel('clauses')" data-panel="clauses">
+        <i class="ti ti-book" aria-hidden="true"></i> Clause Guide
+      </button>
+      <button class="nav-btn" onclick="showPanel('mnemonics')" data-panel="mnemonics">
+        <i class="ti ti-bulb" aria-hidden="true"></i> Memory Aids
+      </button>
+      <button class="nav-btn" onclick="showPanel('chat')" data-panel="chat">
+        <i class="ti ti-message" aria-hidden="true"></i> Ask AI Tutor
+      </button>
+    </nav>
+
+    <main class="content">
+      <!-- HOME PANEL -->
+      <section id="panel-home" class="panel active">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-val" id="stat-score">0%</div>
+            <div class="stat-lbl">Quiz accuracy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="stat-audit">0/15</div>
+            <div class="stat-lbl">Audit obs. done</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="stat-streak">0</div>
+            <div class="stat-lbl">Correct streak</div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Your exam covers</h2>
+        <p class="section-sub">Select a topic to jump straight in</p>
+
+        <div class="grid2">
+          <button class="topic-btn" onclick="showPanel('audit')">
+            <i class="ti ti-clipboard-check topic-icon" aria-hidden="true"></i>
+            <div class="t-title">Section A — Audit observations</div>
+            <div class="t-desc">Classify 15 observations as major NC, minor NC, or observation. Identify violating clauses.</div>
+          </button>
+          <button class="topic-btn" onclick="startQuiz('performance')">
+            <i class="ti ti-chart-line topic-icon" aria-hidden="true"></i>
+            <div class="t-title">Performance evaluation (Clause 9)</div>
+            <div class="t-desc">Monitoring, measurement, internal audit, management review.</div>
+          </button>
+          <button class="topic-btn" onclick="startQuiz('documentation')">
+            <i class="ti ti-file-description topic-icon" aria-hidden="true"></i>
+            <div class="t-title">Documentation (Clause 7.5)</div>
+            <div class="t-desc">Documented information — creating, controlling, retaining.</div>
+          </button>
+          <button class="topic-btn" onclick="startQuiz('production')">
+            <i class="ti ti-settings topic-icon" aria-hidden="true"></i>
+            <div class="t-title">Production &amp; service provision (Clause 8.5)</div>
+            <div class="t-desc">Controlled conditions, traceability, preservation, post-delivery.</div>
+          </button>
+        </div>
+
+        <div class="info-banner">
+          <h3 class="section-title" style="margin-bottom:10px">Quick NC classification reminder</h3>
+          <div class="nc-grid">
+            <div>
+              <span class="badge badge-major">Major NC</span>
+              <p class="nc-desc">Complete failure or total absence of a requirement. Systemic. Likely to affect product/service conformity.</p>
+            </div>
+            <div>
+              <span class="badge badge-minor">Minor NC</span>
+              <p class="nc-desc">Isolated lapse. The requirement exists and mostly works, but one instance failed. Not systemic.</p>
+            </div>
+            <div>
+              <span class="badge badge-obs">Observation</span>
+              <p class="nc-desc">Not yet a failure but could become one. A recommendation for improvement or a potential risk.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUDIT PANEL -->
+      <section id="panel-audit" class="panel">
+        <h2 class="section-title">Audit observation drills</h2>
+        <p class="section-sub">Classify each observation and identify the ISO 9001:2015 clause being violated</p>
+        <div id="audit-progress" style="margin-bottom:1.5rem">
+          <p class="progress-label">Progress: <span id="audit-done">0</span> / 15</p>
+          <div class="score-bar"><div class="score-fill" id="audit-bar" style="width:0%"></div></div>
+        </div>
+        <div id="audit-list"></div>
+        <button class="reset-btn" onclick="resetAudit()">
+          <i class="ti ti-refresh" aria-hidden="true"></i> Reset all observations
+        </button>
+      </section>
+
+      <!-- QUIZ PANEL -->
+      <section id="panel-quiz" class="panel">
+        <div id="quiz-topic-select">
+          <h2 class="section-title">Choose a topic to quiz on</h2>
+          <div class="grid2" style="margin-top:1rem">
+            <button class="topic-btn" onclick="startQuiz('performance')">
+              <i class="ti ti-chart-line topic-icon" aria-hidden="true"></i>
+              <div class="t-title">Performance evaluation</div>
+              <div class="t-desc">Clause 9 — monitoring, audit, management review</div>
+            </button>
+            <button class="topic-btn" onclick="startQuiz('documentation')">
+              <i class="ti ti-file-description topic-icon" aria-hidden="true"></i>
+              <div class="t-title">Documentation</div>
+              <div class="t-desc">Clause 7.5 — documented information</div>
+            </button>
+            <button class="topic-btn" onclick="startQuiz('production')">
+              <i class="ti ti-settings topic-icon" aria-hidden="true"></i>
+              <div class="t-title">Production &amp; service provision</div>
+              <div class="t-desc">Clause 8.5 — controlled conditions, traceability</div>
+            </button>
+            <button class="topic-btn" onclick="startQuiz('all')">
+              <i class="ti ti-star topic-icon" aria-hidden="true"></i>
+              <div class="t-title">Mixed — all topics</div>
+              <div class="t-desc">Random questions from all exam sections</div>
+            </button>
+          </div>
+        </div>
+        <div id="quiz-active" class="hidden">
+          <div class="quiz-header">
+            <span class="quiz-meta">Q <span id="q-num">1</span> of <span id="q-total">5</span></span>
+            <span class="quiz-meta">Score: <span id="q-score">0</span> / <span id="q-answered">0</span></span>
+            <button class="small-btn" onclick="endQuiz()">End quiz</button>
+          </div>
+          <div class="score-bar" style="margin-bottom:1.5rem"><div class="score-fill" id="q-bar" style="width:0%"></div></div>
+          <div id="q-container"></div>
+          <button id="q-next" class="next-btn hidden" onclick="nextQuestion()">Next question →</button>
+        </div>
+        <div id="quiz-result" class="hidden">
+          <div class="result-card">
+            <div id="result-emoji" class="result-emoji">🎉</div>
+            <p id="result-title" class="result-title">Quiz complete!</p>
+            <p id="result-sub" class="result-sub"></p>
+            <div class="score-bar" style="max-width:240px; margin:1rem auto"><div class="score-fill" id="result-bar"></div></div>
+            <button class="next-btn" onclick="showPanel('quiz')">Try again</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLAUSES PANEL -->
+      <section id="panel-clauses" class="panel">
+        <h2 class="section-title">Key clauses for your exam</h2>
+        <p class="section-sub">Focus areas based on your exam sections — click any card to see detail</p>
+        <div class="clause-grid" id="clause-grid"></div>
+      </section>
+
+      <!-- MNEMONICS PANEL -->
+      <section id="panel-mnemonics" class="panel">
+        <h2 class="section-title">Memory aids &amp; mnemonics</h2>
+        <p class="section-sub">Tricks to remember key requirements under exam pressure</p>
+        <div id="mnemonic-list"></div>
+      </section>
+
+      <!-- CHAT PANEL -->
+      <section id="panel-chat" class="panel">
+        <h2 class="section-title">Ask the AI Tutor</h2>
+        <p class="section-sub">Get explanations, worked examples, or test yourself — powered by Claude AI</p>
+
+        <div class="api-key-box" id="api-key-box">
+          <i class="ti ti-lock" aria-hidden="true" style="font-size:24px; color:#378ADD; margin-bottom:8px; display:block"></i>
+          <p style="font-size:14px; font-weight:500; margin-bottom:4px">Enter your Anthropic API key to enable the AI tutor</p>
+          <p style="font-size:12px; color:#666; margin-bottom:12px">Your key is stored in your browser only and never sent anywhere else. Get one free at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a></p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="password" id="api-key-input" placeholder="sk-ant-..." style="flex:1; min-width:200px; padding:8px 12px; border:1px solid #ddd; border-radius:8px; font-size:13px;" />
+            <button onclick="saveApiKey()" style="padding:8px 16px; background:#185FA5; color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:13px; font-weight:500;">Save key</button>
+          </div>
+        </div>
+
+        <div class="chat-area" id="chat-area">
+          <div class="chat-messages" id="chat-messages">
+            <div class="msg msg-ai">Hi! I'm your TQM tutor. Ask me anything — clause meanings, NC classification, audit scenarios, or how to answer Section B questions. What do you need help with?</div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chat-input" placeholder="e.g. What makes a major nonconformity vs minor?" onkeydown="if(event.key==='Enter')sendChat()" />
+            <button class="send-btn" onclick="sendChat()" id="chat-send">Send</button>
+          </div>
+        </div>
+
+        <div class="quick-prompts">
+          <button class="small-btn" onclick="quickChat('Explain clause 9.2 internal audit requirements in simple terms')">Internal audit rules</button>
+          <button class="small-btn" onclick="quickChat('What documented information is required by ISO 9001:2015?')">Required documents</button>
+          <button class="small-btn" onclick="quickChat('Give me a sample Section B exam question on production and service provision with a model answer')">Sample exam answer</button>
+          <button class="small-btn" onclick="quickChat('What is the PDCA cycle and how does it map to ISO 9001:2015 clauses?')">PDCA explained</button>
+          <button class="small-btn" onclick="quickChat('Give me 3 example audit observations and classify them for me with reasons')">Practice audit obs.</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built for ISO 9001:2015 exam preparation · TQM Tutor &copy; 2025</p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
